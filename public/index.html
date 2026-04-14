@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎰 Casino Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:#f5f7fa}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:linear-gradient(180deg,#1a1a2e,#16213e);color:#fff;position:sticky;top:0;height:100vh;padding:20px}
+.logo{display:flex;align-items:center;gap:15px;padding:20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.logo i{font-size:32px;color:#ffd700}.logo h1{font-size:22px;font-weight:900}
+.nav{padding:20px 0}.nav a{display:flex;align-items:center;gap:12px;padding:14px 20px;color:rgba(255,255,255,.8);text-decoration:none;border-left:3px solid transparent}
+.nav a:hover,.nav a.active{background:rgba(255,215,0,.15);color:#ffd700;border-left-color:#ffd700}
+.nav i{font-size:18px;width:22px}
+.main{padding:0}.topbar{background:#fff;padding:20px 30px;display:flex;justify-content:space-between;box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:0}
+.topbar h2{font-size:26px;font-weight:900;color:#1a1a2e}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;padding:30px}
+.card{background:#fff;border-radius:12px;padding:22px;display:flex;align-items:center;gap:18px;box-shadow:0 4px 6px rgba(0,0,0,.1)}
+.card::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;border-radius:12px 0 0 12px}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.icon{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff}
+.info h3{font-size:13px;color:#6c757d}.info .val{font-size:26px;font-weight:900;margin:0}
+.info .lbl{font-size:12px;color:#6c757d}
+.gold .icon,.gold::before{background:linear-gradient(135deg,#ffd700,#e6c200)}
+.blue .icon,.blue::before{background:linear-gradient(135deg,#3b82f6,#0f3460)}
+.green .icon,.green::before{background:linear-gradient(135deg,#10b981,#10b981)}
+.purple .icon,.purple::before{background:linear-gradient(135deg,#8b5cf6,#0f3460)}
+.rose .icon,.rose::before{background:linear-gradient(135deg,#f43f5e,#ef4444)}
+.cyan .icon,.cyan::before{background:linear-gradient(135deg,#06b6d4,#3b82f6)}
+.orange .icon,.orange::before{background:linear-gradient(135deg,#f97316,#f59e0b)}
+.actions{background:#fff;border-radius:12px;padding:25px;margin:0 30px 30px;box-shadow:0 4px 6px rgba(0,0,0,.1)}
+.actions h3{font-size:18px;margin-bottom:18px;color:#1a1a2e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.btn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px;border-radius:12px;text-decoration:none;color:#fff;font-weight:600}
+.btn i{font-size:28px}.btn:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.bg-gold{background:linear-gradient(135deg,#ffd700,#e6c200);color:#1a1a2e}
+.bg-green{background:linear-gradient(135deg,#10b981,#10b981)}
+.bg-blue{background:linear-gradient(135deg,#3b82f6,#0f3460)}
+.bg-purple{background:linear-gradient(135deg,#8b5cf6,#0f3460)}
+.bg-rose{background:linear-gradient(135deg,#f43f5e,#ef4444)}
+@media(max-width:768px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:relative}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="logo"><i class="fas fa-crown"></i><h1>Casino Club</h1></div>
+<nav class="nav">
+<a href="/" class="active"><i class="fas fa-home"></i><span>الرئيسية</span></a>
+<a href="/inventory"><i class="fas fa-boxes-stacked"></i><span>المخزون</span></a>
+<a href="/employees"><i class="fas fa-users"></i><span>العمال</span></a>
+<a href="/menu"><i class="fas fa-book-open"></i><span>المنيو</span></a>
+<a href="/orders"><i class="fas fa-receipt"></i><span>الطلبات</span></a>
+<a href="/orders/new"><i class="fas fa-plus-circle"></i><span>طلب جديد</span></a>
+<a href="/profits"><i class="fas fa-chart-line"></i><span>الأرباح</span></a>
+<a href="/generate-qr"><i class="fas fa-qrcode"></i><span>باركود</span></a>
+<a href="/customer-menu"><i class="fas fa-utensils"></i><span>منيو الزبائن</span></a>
+</nav>
+</aside>
+<main class="main">
+<div class="topbar"><h2>🎰 لوحة التحكم</h2><span id="date"></span></div>
+<div class="stats">
+<div class="card gold"><div class="icon"><i class="fas fa-boxes-stacked"></i></div><div class="info"><h3>المخزون</h3><p class="val" id="inv">0</p><span class="lbl">صنف</span></div></div>
+<div class="card blue"><div class="icon"><i class="fas fa-users"></i></div><div class="info"><h3>العمال</h3><p class="val" id="emp">0</p><span class="lbl">موظف</span></div></div>
+<div class="card purple"><div class="icon"><i class="fas fa-book-open"></i></div><div class="info"><h3>المنيو</h3><p class="val" id="menu">0</p><span class="lbl">صنف</span></div></div>
+<div class="card green"><div class="icon"><i class="fas fa-receipt"></i></div><div class="info"><h3>طلبات اليوم</h3><p class="val" id="todayOrd">0</p><span class="lbl">طلب</span></div></div>
+<div class="card cyan"><div class="icon"><i class="fas fa-dollar-sign"></i></div><div class="info"><h3>إيرادات اليوم</h3><p class="val" id="todayRev">$0</p><span class="lbl">USD</span></div></div>
+<div class="card rose"><div class="icon"><i class="fas fa-coins"></i></div><div class="info"><h3>ربح اليوم</h3><p class="val" id="todayProf">$0</p><span class="lbl">صافي</span></div></div>
+</div>
+<div class="actions">
+<h3><i class="fas fa-bolt"></i> إجراءات سريعة</h3>
+<div class="grid">
+<a href="/orders/new" class="btn bg-gold"><i class="fas fa-plus-circle"></i><span>طلب جديد</span></a>
+<a href="/inventory" class="btn bg-green"><i class="fas fa-box"></i><span>المخزون</span></a>
+<a href="/employees" class="btn bg-blue"><i class="fas fa-user-plus"></i><span>إضافة عامل</span></a>
+<a href="/menu" class="btn bg-purple"><i class="fas fa-utensils"></i><span>المنيو</span></a>
+<a href="/generate-qr" class="btn bg-rose"><i class="fas fa-qrcode"></i><span>باركود</span></a>
+<a href="/profits" class="btn" style="background:linear-gradient(135deg,#8b5cf6,#0f3460)"><i class="fas fa-chart-pie"></i><span>الأرباح</span></a>
+</div>
+</div>
+</main>
+</div>
+<script>
+document.getElementById('date').textContent=new Date().toLocaleDateString('ar-IQ',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+fetch('/api/stats').then(r=>r.json()).then(d=>{document.getElementById('inv').textContent=d.inv;document.getElementById('emp').textContent=d.emp;document.getElementById('menu').textContent=d.menu;document.getElementById('todayOrd').textContent=d.todayOrd;document.getElementById('todayRev').textContent='$'+d.todayRev;document.getElementById('todayProf').textContent='$'+d.todayProf}).catch(()=>{});
+</script>
+</body>
+</html>
